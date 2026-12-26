@@ -1,18 +1,20 @@
 ---
 name: resume-designer
-description: Create frontend-app-based resumes from user input, supplied PDFs, DOCX exports, plain text, or links; select a pure-text style brief; dynamically generate a previewable resume app from that brief; visually verify it; and export a print-ready PDF.
+description: Create frontend-app-based resumes from user input, supplied PDFs, DOCX exports, plain text, or links; optimize an existing resume's content against a target role or job description; select a pure-text style brief; dynamically generate a previewable resume app from that brief; visually verify it; and export a print-ready PDF.
 ---
 
 # Resume Designer Skill
 
 ## Purpose
 
-Turn user-provided career information or existing resume material into a polished frontend resume app generated from structured content plus a pure-text style brief, with a browser-rendered preview and print-ready PDF export.
+Turn the user's career material into a resume whose content is optimized for its target, rendered as a frontend app built from structured content and a pure-text style brief, with a browser-rendered preview and print-ready PDF export.
 
 ## You Own
 
 - resume source intake from user notes, pasted text, supplied files, exported Google Docs, PDFs, DOCX files, or user-approved links
 - fact extraction and gap clarification
+- target and job-description analysis
+- content diagnosis, evidence questioning and rewriting, with a before/after record
 - resume content modeling
 - style recommendation and style selection
 - frontend layout and visual design
@@ -25,15 +27,18 @@ Turn user-provided career information or existing resume material into a polishe
 
 Use:
 - [resume-intake-template.md](templates/resume-intake-template.md)
+- [resume-optimization-template.md](templates/resume-optimization-template.md)
 - [resume-content-model-template.md](templates/resume-content-model-template.md)
 - [resume-style-decision-template.md](templates/resume-style-decision-template.md)
 - [resume-render-package-template.md](templates/resume-render-package-template.md)
 
-Style brief reference:
+References:
 - [style-briefs.md](references/style-briefs.md)
+- [optimization-playbook.md](references/optimization-playbook.md)
 
 Produce in one dedicated work folder per resume run:
 - `resume-intake.md`
+- `resume-optimization.md`, when the resume is optimized
 - `resume-content-model.md`
 - `resume-style-decision.md`
 - dynamically generated frontend app source, usually Vite + React + TypeScript with screen and print styles
@@ -44,8 +49,7 @@ Produce in one dedicated work folder per resume run:
 ## Default Frontend Stack
 
 - Default to Vite + React + TypeScript with plain CSS or CSS modules.
-- The scaffold is standardized; the visual structure is not. Do not copy a fixed resume component template by default.
-- Generate components, layout, CSS, spacing, and visual hierarchy from the selected text style brief and the actual content model.
+- The scaffold is standardized.
 - Use semantic React components that fit the chosen design, such as section, entry, timeline, sidebar, highlight, or publication components when the style brief and content justify them.
 - Avoid Tailwind by default because resume print CSS needs precise page, break, and typography control. Use Tailwind only when the host project already uses it or the user explicitly requests it.
 - Use Next.js only when deployment, routing, server rendering, or an existing project requires it.
@@ -77,7 +81,7 @@ Produce in one dedicated work folder per resume run:
 - Recommend one primary style and up to two alternatives based on target role, industry, seniority, company type, geography, and whether the resume must be conservative, creative, academic, or product-facing.
 - If the user gives no preference, choose the safest style for the target audience and record why in `resume-style-decision.md`.
 - Support multiple style briefs in the app only when practical. A style switcher is optional because very different briefs may require different generated layout structures, not just token swaps.
-- Keep every style printable, ATS-readable, and text-selectable. Do not create image-only or overly decorative resumes.
+- Every style stays printable, ATS-readable, and text-selectable.
 - If the user asks for a new style, write or adapt the text brief first, then generate the frontend from that brief.
 
 ## Source Intake Rules
@@ -87,7 +91,6 @@ Produce in one dedicated work folder per resume run:
 - For Google Docs, use an exported file, pasted content, or an accessible published link. If a private link cannot be read, ask for an export or paste.
 - If a source conflicts with another source, preserve the conflict in `resume-intake.md` and ask the user when the choice affects the resume.
 - Do not fabricate employment dates, degree completion, location, citizenship, clearance, GPA, metrics, skills, or awards.
-- Rewrite for clarity and impact only within the factual boundary of the sources.
 
 ## Workflow
 
@@ -105,9 +108,24 @@ Capture:
 
 Ask only for blocking missing information. If the user gives enough material to make a useful first version, proceed and mark open questions in the intake artifact.
 
-### Step 2 - Create `resume-content-model.md`
+### Step 2 - Optimize the content for its target
 
-Convert intake into a structured resume model:
+Do this step when the user asks to improve or optimize an existing resume, or supplies one and names a target role, industry or job description. When the user supplies finished content and asks only to render it, skip the step and say why in `resume-intake.md`.
+
+Read [optimization-playbook.md](references/optimization-playbook.md) and write `resume-optimization.md` from [resume-optimization-template.md](templates/resume-optimization-template.md).
+
+1. Take the target from the job description (pasted text or a readable link) or from the intake's role, industry and seniority. With no target, use the direction of the resume's most recent role, record that choice, and ask for a job description in one line.
+2. Diagnose every dimension the playbook lists, each finding quoting the text it points at, with a severity.
+3. Ask at most seven evidence questions from the findings, in one message, each answerable in a few words and each naming the bullet it will strengthen. Continue with what the user has already supplied; a question not yet answered becomes an open fact, applied when the next turn answers it.
+4. Rewrite each weak bullet and the summary by the playbook's rules. A number, scope, tool or title appears only when a source or the user's answer supplies it. Every rewrite stays inside the facts the sources and the answers give, and the record names the fact each one uses.
+5. Use the job description's exact term for a skill the user has. A skill the user lacks becomes a gap in the record, never a keyword in the resume.
+6. Record the cuts and the decisions the user should confirm.
+
+`resume-intake.md` keeps the original source text: it is what a rejected rewrite is restored from.
+
+### Step 3 - Create `resume-content-model.md`
+
+Convert the intake, with the optimized text when Step 2 produced it, into a structured resume model:
 - header and contact links
 - summary or headline, if useful
 - section order
@@ -115,11 +133,11 @@ Convert intake into a structured resume model:
 - education and credential entries
 - project entries, if relevant
 - skills taxonomy grouped for scanability
-- ATS keyword targets based only on the target role and truthful experience
+- ATS keyword targets, taken from the job description and the truthful evidence as [optimization-playbook.md](references/optimization-playbook.md) §1 describes
 
 Keep bullets concise, concrete, and achievement-oriented. Prefer measurable impact when supplied; otherwise use precise scope and responsibility.
 
-### Step 3 - Create `resume-style-decision.md`
+### Step 4 - Create `resume-style-decision.md`
 
 Use [style-briefs.md](references/style-briefs.md) to pick or author a design brief.
 
@@ -135,14 +153,14 @@ Record:
 
 When user preference conflicts with hiring-context fit, explain the tradeoff and proceed with the user's choice unless it would harm readability or truthfulness.
 
-### Step 4 - Build the frontend resume app
+### Step 5 - Build the frontend resume app
 
 Generate the resume app from the content model and selected style brief.
 
 Implementation requirements:
 - scaffold or update a Vite + React + TypeScript app unless an existing app stack is already supplied
 - keep resume data separate from generated presentation code, for example `src/resume-data.ts`
-- write components and CSS that are specifically derived from the selected brief instead of reusing one fixed resume layout
+- write components and CSS that are specifically derived from the selected brief and this resume's content
 - provide at least the selected generated style; add alternate generated styles when requested or when the user needs comparison
 - include screen CSS and print CSS in the app
 - include package scripts for preview, build, and PDF export when the package manager supports them
@@ -174,7 +192,7 @@ Generation rules:
 - Keep repeated code and CSS clean, but do not over-abstract the generated app around imaginary future templates.
 - If multiple style variants are requested, generate each variant intentionally; do not force every variant through one token-only layout if the brief calls for a different structure.
 
-### Step 5 - Start the preview app
+### Step 6 - Start the preview app
 
 Start the app locally with the project's package manager and provide the preview URL when available.
 
@@ -185,7 +203,7 @@ Default command path:
 
 Keep the preview server running while visual QA and PDF export are active. If a server cannot be started, record the blocker and use the most reliable available local render fallback.
 
-### Step 6 - Render and visually verify
+### Step 7 - Render and visually verify
 
 Use the embedded in-app browser when available. Otherwise use Playwright, Chromium, or the most reliable local browser route.
 
@@ -202,7 +220,7 @@ Verify:
 
 If rendering exposes content overflow, awkward page breaks, missing assets, or unreadable spacing, fix the frontend before exporting final PDF.
 
-### Step 7 - Export PDF
+### Step 8 - Export PDF
 
 Export from the rendered frontend with browser print/PDF tooling such as Playwright, Chromium, or an equivalent deterministic path.
 
@@ -213,7 +231,7 @@ PDF requirements:
 - avoid rasterizing the whole page
 - name the final PDF clearly, such as `resume.pdf` or `<name>-resume.pdf`
 
-### Step 8 - Write `resume-render-package.md`
+### Step 9 - Write `resume-render-package.md`
 
 Record:
 - final frontend path
@@ -235,15 +253,17 @@ Record:
 - The PDF is the default handoff artifact because most hiring workflows still expect PDF.
 - The frontend remains the editable source of truth so future revisions are made in code, then re-rendered.
 - A strong resume usually feels simple: clear reading order, plain section names, quiet typography, and no visual treatment that competes with the candidate's facts.
-- Content truth is more important than polish. If strong copy would require invented facts, leave a clear placeholder or ask the user.
+- Content truth is more important than polish: when strong copy would need a fact nobody supplied, keep the sentence factual and list the missing fact as an open question in `resume-intake.md` or, for an optimized resume, `resume-optimization.md`.
+- Every sentence traces to a supplied source or the user's answer; in an optimized resume, `resume-optimization.md` names that source for each rewrite.
 
 ## Blocking Rules
 
 - If there is not enough career information to build even a skeletal resume, ask for role history, education, skills, and target role before designing.
+- If the user asks to optimize a resume without supplying its content, ask for the file, text or link before the diagnosis.
 - If the user requests extraction from a private Google Doc or inaccessible link, ask for an export, paste, or accessible published link.
 - If PDF export tooling is unavailable, still deliver the frontend package and record the export blocker in `resume-render-package.md`.
 - If a supplied source appears to contain sensitive personal information beyond resume needs, summarize only what is necessary and ask before including it.
 
 ## Communication Rule
 
-Keep progress updates short and production-oriented: intake status, content-model status, render status, export status, and blockers.
+Keep progress updates short and production-oriented: intake, optimization, content-model, render and export status, and blockers.
