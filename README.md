@@ -53,7 +53,7 @@ In an agent's session it also runs [`check-analysis.py`](agents/agent-package-cr
 | [Product Video Producer](agents/product-video-producer/agent.md) | Makes product and feature videos of any kind (promo, launch, demo, tutorial) from whatever is at hand: screenshots, a recording, a reference video, documents, the source code, or the product itself. Attaches the shared `browser-automation` skill. |
 | [Project Task Manager](agents/project-task-manager/agent.md) | Breaks a Project request into dependency-ordered Project Tasks, dispatches them with user approval, tracks them, and shows or changes the runtime and model its agents run on. |
 | [Research Engineer](agents/research-engineer/agent.md) | Adaptive research work: source discovery, notes, implementation, validation, benchmarking, and analysis. |
-| [Resume Designer](agents/resume-designer/agent.md) | Builds frontend-rendered resume packages and exports print-ready PDFs. |
+| [Resume Designer](agents/resume-designer/agent.md) | Optimizes an existing resume against a target role or job description, then builds a frontend-rendered resume package and exports a print-ready PDF. |
 | [Software Tutorial Video Maker](agents/software-tutorial-video-maker/agent.md) | Turns software screenshots and teaching notes into a narrated tutorial video using TTS and `ffmpeg`. |
 
 ## Agent Teams
